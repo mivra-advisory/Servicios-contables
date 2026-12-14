@@ -13,7 +13,7 @@
 // Uruguay = 598
 // Ejemplo ficticio: 59899123456
 
-const WHATSAPP_NUMBER = "59898195104";
+const WHATSAPP_NUMBER = "59895697610";
 
 // Mensaje inicial compartido por WhatsApp y formulario.
 

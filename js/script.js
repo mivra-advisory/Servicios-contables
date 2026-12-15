@@ -239,6 +239,107 @@ document.addEventListener("DOMContentLoaded", function () {
 
             }
 
+/* =========================================
+   MIVRA ADVISORY
+   ENVÍO AJAX CON FORMSUBMIT
+========================================= */
+
+const contactForm = document.getElementById("contactForm");
+
+if (contactForm) {
+
+    contactForm.addEventListener("submit", async function(event) {
+
+        // Evitar el envío tradicional del formulario
+        event.preventDefault();
+
+        const submitButton = contactForm.querySelector(
+            'button[type="submit"]'
+        );
+
+        const formStatus = document.getElementById("formStatus");
+
+        // Guardar el texto original del botón
+        const originalButtonText = submitButton.innerHTML;
+
+        // Evitar envíos duplicados
+        if (submitButton.disabled) return;
+
+        // Estado de envío
+        submitButton.disabled = true;
+
+        submitButton.innerHTML = "Enviando consulta...";
+
+        formStatus.textContent = "Estamos procesando tu mensaje.";
+
+        formStatus.style.color = "#24566A";
+
+        try {
+
+            // Recopilar los datos del formulario
+            const formData = new FormData(contactForm);
+
+            const data = Object.fromEntries(formData.entries());
+
+            // Enviar mediante AJAX a FormSubmit
+            const response = await fetch(contactForm.action, {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+
+                body: JSON.stringify(data)
+
+            });
+
+            // Interpretar respuesta
+            const result = await response.json();
+
+            // Verificar que FormSubmit confirme el envío
+            if (
+                response.ok &&
+                (
+                    result.success === "true" ||
+                    result.success === true
+                )
+            ) {
+
+                formStatus.textContent = "¡Mensaje enviado correctamente!";
+
+                // Redirigir a la página de agradecimiento
+                window.location.href = "gracias.html";
+
+            } else {
+
+                throw new Error(
+                    result.message || "No se pudo enviar el formulario."
+                );
+
+            }
+
+        } catch (error) {
+
+            console.error("Error al enviar formulario:", error);
+
+            formStatus.textContent =
+                "No pudimos enviar tu consulta. Por favor, intentá nuevamente o contactanos por WhatsApp.";
+
+            formStatus.style.color = "#B33A3A";
+
+            // Restaurar botón
+            submitButton.disabled = false;
+
+            submitButton.innerHTML = originalButtonText;
+
+        }
+
+    });
+
+}
+           
         });
 
     });

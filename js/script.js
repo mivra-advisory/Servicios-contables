@@ -238,6 +238,13 @@ document.addEventListener("DOMContentLoaded", function () {
                 });
 
             }
+           
+        });
+
+    });
+
+
+});
 
 /* =========================================
    MIVRA ADVISORY
@@ -339,10 +346,3 @@ if (contactForm) {
     });
 
 }
-           
-        });
-
-    });
-
-
-});

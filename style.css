@@ -2055,3 +2055,23 @@ p {
     }
 
 }
+
+/* Estado de envío del formulario */
+
+.form-submit:disabled {
+
+    opacity: 0.7;
+
+    cursor: wait;
+
+    transform: none;
+
+}
+
+.form-status {
+
+    min-height: 22px;
+
+    text-align: center;
+
+}
